@@ -14,7 +14,9 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          files = list(Path("concord-prs").glob("*.gif")) + list(Path("halloween").glob("*.png"))
+          files = (list(Path("concord-prs").glob("*.gif"))
+                   + list(Path("halloween").glob("*.png"))
+                   + list(Path("assets").glob("*.png")))
           assert files, "No report images found"
           signatures = {".gif": (b"GIF87a", b"GIF89a"), ".png": (b"\x89PNG\r\n\x1a\n",)}
           for path in files:

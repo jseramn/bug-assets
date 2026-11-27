@@ -1,3 +1,5 @@
+<img src="assets/banner.png" alt="Visual evidence of a software bug under investigation" width="100%" />
+
 # Bug report assets
 
 [![Asset checks](https://github.com/jseramn/bug-assets/actions/workflows/ci.yml/badge.svg)](https://github.com/jseramn/bug-assets/actions/workflows/ci.yml)
