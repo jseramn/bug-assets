@@ -1,5 +1,7 @@
 # Bug report assets
 
+[![Asset checks](https://github.com/jseramn/bug-assets/actions/workflows/ci.yml/badge.svg)](https://github.com/jseramn/bug-assets/actions/workflows/ci.yml)
+
 Screenshots and animations that accompany public bug reports and pull requests by [jseramn](https://github.com/jseramn).
 
 Assets are organized by the work they document. Browse [Concord pull request media](./concord-prs/) or the [Halloween assets](./halloween/). The files in this repository serve as stable links from issue and pull request descriptions.

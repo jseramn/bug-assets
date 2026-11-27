@@ -1,0 +1,26 @@
+name: Asset checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate image files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          files = list(Path("concord-prs").glob("*.gif")) + list(Path("halloween").glob("*.png"))
+          assert files, "No report images found"
+          signatures = {".gif": (b"GIF87a", b"GIF89a"), ".png": (b"\x89PNG\r\n\x1a\n",)}
+          for path in files:
+              with path.open("rb") as stream:
+                  header = stream.read(8)
+              assert any(header.startswith(sig) for sig in signatures[path.suffix]), path
+              assert path.stat().st_size < 20 * 1024 * 1024, path
+          print(f"Validated {len(files)} report images")
+          PY
